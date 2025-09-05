@@ -43,7 +43,7 @@ declare(strict_types=1);
  */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *'); // TODO: set to https://dashboard.herin.in (or your app origin)
+header('Access-Control-Allow-Origin: *'); /
 header('Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Authorization');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
@@ -52,19 +52,19 @@ date_default_timezone_set('Asia/Kolkata');
 
 /* ===================== Config ===================== */
 const DB_DSN  = 'mysql:host=127.0.0.1;dbname=auth_demo;charset=utf8mb4';
-const DB_USER = 'herin';           // TODO: your MySQL user
-const DB_PASS = 'Herin@23';     // TODO: your MySQL password
+const DB_USER = 'auth_user';           // TODO: your MySQL user
+const DB_PASS = 'your password';     // TODO: your MySQL password
 
 const JWT_SECRET  = 'CHANGE_ME_SUPER_SECRET_256BIT'; // put in env in prod
 const QR_TTL_SEC  = 120;     // QR validity (seconds)
 const TOTP_PERIOD = 30;     // 30s window
 const TOTP_DIGITS = 6;      // 6-digit codes
 const TOTP_SKEW   = 1;      // accept +/-1 window
-const TOTP_ISSUER = 'HerinAuth'; // shows in authenticator app
+const TOTP_ISSUER = 'Your Auth'; // shows in authenticator app
 
 // This is the mobile web page the phone opens when scanning the QR
 // Create /public_html/auth_user/bind.html as provided earlier
-const MOBILE_CLAIM_URL = 'https://herin.in/auth_user/bind.html?c=';
+const MOBILE_CLAIM_URL = 'https://${domain}/auth_user/bind.html?c=';
 
 /* ===================== DB ===================== */
 try {
@@ -162,7 +162,7 @@ function find_user_by_email(PDO $pdo, string $email): ?array {
 }
 function make_login_token(int $uid): string {
   $now = time();
-  return jwt_sign(['sub'=>$uid,'iat'=>$now,'exp'=>$now+86400,'iss'=>'auth.herin.in'], JWT_SECRET);
+  return jwt_sign(['sub'=>$uid,'iat'=>$now,'exp'=>$now+86400,'iss'=>'auth.${domain}'], JWT_SECRET);
 }
 
 /* ===================== Router ===================== */
@@ -295,7 +295,7 @@ try {
       $token = make_login_token($uid);
 
       // Optionally set a cookie (uncomment + configure CORS credentials on client)
-      // setcookie('herin_token', $token, [
+      // setcookie('$domain', $token, [
       //   'expires'  => time()+86400,
       //   'path'     => '/',
       //   'secure'   => true,
